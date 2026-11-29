@@ -732,9 +732,7 @@ import '../../styles/global.css';
   }
 
   /* =====================================================================
-     MOBIEL STAAND (<= 850px & orientation: portrait):
-     - State 1: Kaft rechtop in het midden + "Open notebook" rechtsonder kaft
-     - State 2 & 3: Draait 90° (inclusief Home-knop én de 3 puntjes!) en zoomt in
+     MOBIEL STAAND (<= 850px & orientation: portrait)
      ===================================================================== */
   @media (max-width: 850px) and (orientation: portrait) {
     .home-tab {
@@ -748,7 +746,6 @@ import '../../styles/global.css';
         left 800ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Wanneer het boekje gedraaid is (State 2 & 3), draait "<- HOME" mee naar rechtsboven */
     .about-book-page:not([data-state='1']) .home-tab {
       top: 0.85rem;
       left: calc(100vw - 1.1rem);
@@ -770,22 +767,18 @@ import '../../styles/global.css';
       transition: transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* State 1: Dichtgeklapte kaft netjes rechtop in het midden */
     .about-book-page[data-state='1'] .book-assembly {
       transform: translate(0, 0) rotate(0deg) scale(1);
     }
 
-    /* State 2: Kwartslag gedraaid, ingezoomd + gele pagina opengeklapt */
     .about-book-page[data-state='2'] .book-assembly {
       transform: translateY(24%) rotate(90deg) scale(var(--open-zoom));
     }
 
-    /* State 3: Kwartslag gedraaid, ingezoomd + teal galerij verder naar beneden geschoven */
     .about-book-page[data-state='3'] .book-assembly {
       transform: translateY(196%) rotate(90deg) scale(var(--open-zoom));
     }
 
-    /* Voorkom dat de onderliggende kaft in State 3 kliks op de terugknop onderschept */
     .about-book-page[data-state='3'] .leaf-cover {
       pointer-events: none !important;
       opacity: 0;
@@ -798,7 +791,6 @@ import '../../styles/global.css';
       border-radius: 1.4rem;
     }
 
-    /* Tape op de blauwe galerijpagina zichtbaar houden boven de middelste foto */
     .metal-tape {
       top: 13%;
       right: 42.5%;
@@ -806,7 +798,6 @@ import '../../styles/global.css';
       transform: rotate(-3deg);
     }
 
-    /* Tekst en foto op de gele pagina: tekst en portret iets groter, op gelijke bovenlijn */
     .story-sheet {
       container-type: inline-size;
       grid-template-columns: 1fr 1fr 0.68fr;
@@ -841,7 +832,6 @@ import '../../styles/global.css';
       margin-bottom: 0.95cqw;
     }
 
-    /* Knoppen op de gele pagina */
     .sheet-corner-nav {
       right: 4.2cqw;
       bottom: 2.6cqw;
@@ -855,7 +845,6 @@ import '../../styles/global.css';
       border-width: 1px;
     }
 
-    /* Blauwe galerijpagina */
     .gallery-stage-nav {
       display: none !important;
     }
@@ -895,7 +884,6 @@ import '../../styles/global.css';
       stroke-width: 1.35;
     }
 
-    /* "Open notebook ->" precies rechtsonder het gesloten boekje */
     .cover-link {
       right: calc(50% - var(--mobile-cover-w) / 2 + 0.35rem);
       bottom: calc((100% - 4.2rem - 0.5rem - var(--mobile-cover-h)) / 2 + 0.3rem - 2.3rem);
@@ -904,7 +892,6 @@ import '../../styles/global.css';
       white-space: nowrap;
     }
 
-    /* De 3 puntjes: in State 1 onderaan, bij gedraaid boekje (State 2 & 3) mee naar de lange zijde (links in beeld) */
     .book-dots {
       position: fixed;
       left: 50%;
@@ -1023,85 +1010,10 @@ import '../../styles/global.css';
     }
   }
 
-  /* Telefoon op desktopstand + horizontaal (breed én laag) */
-  @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (orientation: landscape) and (max-height: 520px) {
-    .book-stage {
-      --book-w: min(62vw, 62svh * 1.82, 1180px);
-      --book-h: calc(var(--book-w) / 1.82);
-      padding: 2.2rem 2vw 0.4rem;
-    }
-
-    .book-assembly {
-      width: var(--book-w);
-    }
-
-    .about-book-page[data-state='2'] .book-assembly {
-      transform: translateX(10%);
-    }
-
-    .about-book-page[data-state='3'] .book-assembly {
-      transform: translateX(48%);
-    }
-
-    /* Gele pagina: tekst en afbeelding groter */
-    .story-sheet {
-      padding: 3.8cqw 3.6cqw 4.4cqw 7.8cqw;
-    }
-
-    .story-heading h1 {
-      font-size: 5.4cqw;
-    }
-
-    .story-copy {
-      font-size: 1.62cqw;
-      line-height: 1.44;
-    }
-
-    .portrait-wrap {
-      width: 96%;
-    }
-
-    /* Blauwe pagina: foto's groter richting sterren en tape */
-    .gallery-sheet {
-      padding: 2.2rem 2.8rem;
-    }
-
-    .photo-gallery {
-      width: 98%;
-      gap: 1.2rem;
-    }
-
-    .photo-gallery img {
-      aspect-ratio: 0.7;
-    }
-
-    /* Terugknop linksonder met spacing + dunnere cirkel */
-    .gallery-stage-nav {
-      left: calc(50% - var(--book-w) * 0.43 + 2.2rem);
-      bottom: calc((100% - 2.2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem + 1.8rem);
-      gap: 0.75rem;
-    }
-
-    .gallery-stage-nav .nav-circle {
-      width: 1.85rem;
-      height: 1.85rem;
-      border-width: 1px;
-    }
-
-    .gallery-stage-nav .nav-circle svg {
-      stroke-width: 1.3;
-    }
-
-    .cover-link {
-      right: calc(50% - var(--book-w) / 2 + var(--book-w) * 0.015);
-      bottom: 0.75rem;
-    }
-  }
-
   /* =====================================================================
-     TELEFOON NORMAAL MAAR HORIZONTAAL GEDRAAID (landscape)
+     TELEFOON HORIZONTAAL (landscape, o.a. 844x390 — normaal én desktopstand)
      ===================================================================== */
-  @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-width: 960px) {
+  @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
     .home-tab {
       top: 0.85rem;
       left: 1.25rem;
@@ -1109,7 +1021,7 @@ import '../../styles/global.css';
     }
 
     .book-stage {
-      --book-w: min(56vw, 60svh * 1.82);
+      --book-w: min(65vw, 70svh * 1.82);
       --book-h: calc(var(--book-w) / 1.82);
       padding: 2rem 2vw 0.4rem;
     }
@@ -1126,26 +1038,125 @@ import '../../styles/global.css';
       transform: translateX(10%);
     }
 
+    /* Positieve translateX schuift de blauwe galerijpagina naar rechts in beeld */
     .about-book-page[data-state='3'] .book-assembly {
-      transform: translateX(46%);
+      transform: translateX(75%);
+    }
+
+    /* Gele pagina */
+    .story-sheet {
+      container-type: inline-size;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.66fr);
+      grid-template-rows: auto 1fr;
+      gap: 1.4cqw 2.1cqw;
+      padding: 3.4cqw 3.4cqw 4.8cqw 6.2cqw;
+      overflow: hidden;
+    }
+
+    .story-heading {
+      grid-column: 1 / 3;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.1cqw;
+      align-items: end;
+    }
+
+    .story-heading h1 {
+      font-size: 7cqw;
+      line-height: 1.05;
+    }
+
+    .story-copy {
+      font-size: 1.7cqw;
+      line-height: 1.42;
+      gap: 2.2cqw;
+      text-align: justify;
+    }
+
+    .story-copy p {
+      margin: 0 0 0.8cqw;
+    }
+
+    .portrait-wrap {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      align-self: center;
+      justify-self: center;
+      width: 97%;
+      max-height: 82%;
+    }
+
+    .portrait {
+      width: 110%;
+      max-height: 110%;
+      aspect-ratio: 0.80;
+      object-fit: cover;
+      transform: rotate(-2.5deg);
+    }
+
+    .portrait-detail {
+      top: 2%;
+      left: 3%;
+      width: 50%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      transform: translate(-35%, -35%);
+    }
+
+    .sheet-corner-nav {
+      right: 6cqw;
+      bottom: 3cqw;
+      gap: 1.1cqw;
+      font-size: 1.6cqw;
+    }
+
+    .sheet-corner-nav .nav-circle {
+      width: 2.6cqw;
+      height: 2.6cqw;
+      min-width: 1.25rem;
+      min-height: 1.25rem;
+      border-width: 1px;
+    }
+
+    .photo-gallery {
+      width: 100%;
+      gap: 0.9rem;
+    }
+
+    .photo-gallery img {
+      aspect-ratio: 0.72;
     }
 
     .metal-tape {
-      top: 12%;
+      top: 10%;
       right: 42.5%;
       width: 14.5%;
       transform: rotate(-3deg);
     }
 
+    /* Terugknop linksonder op de blauwe pagina met marge + dunnere cirkel */
     .gallery-stage-nav {
-      left: calc(50% - var(--book-w) * 0.42 + 1.1rem);
-      bottom: calc((100% - 2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem + 0.9rem);
+      left: calc(21% - var(--book-w) * 0.22 + 1.4rem);
+      bottom: calc((100% - 2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem + 1.1rem);
+      gap: 0.55rem;
+      font-size: 0.45rem;
+    
     }
 
+    .gallery-stage-nav .nav-circle {
+      width: 1.2rem;
+      height: 1.2rem;
+      border-width: 1px;
+    }
+
+    .gallery-stage-nav .nav-circle svg {
+      stroke-width: 1.25;
+    }
+
+    /* Open notebook kleiner en strak rechtsonder de kaft */
     .cover-link {
-      right: calc(50% - var(--book-w) / 2 + 0.25rem);
-      bottom: calc((100% - 2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem - 1.75rem);
-      font-size: 0.72rem;
+      right: calc(50% - var(--book-w) / 2 + 0.2rem);
+      bottom: calc((100% - 2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem - 1.55rem);
+      gap: 0.35rem;
+      font-size: 0.58rem;
     }
   }
-</style>
