@@ -127,7 +127,7 @@ body:has(main:not(.home-page)) > .home-page {
   background: var(--aqua);
   color: var(--navy);
   font-family: 'Vipnagorgialla', sans-serif;
-  font-size: clamp(0.75rem, 1.2vw, 1.2rem);
+  font-size: clamp(0.7rem, 1vw, 1rem);
   font-weight: 700;
   line-height: 1.1;
   text-align: center;
@@ -305,7 +305,7 @@ body:has(main:not(.home-page)) > .home-page {
   }
 
   .menu-title {
-    font-size: clamp(0.65rem, 2.8vw, 0.95rem);
+    font-size: clamp(0.6rem, 2.5vw, 0.85rem);
     padding: 0.5rem;
   }
 
@@ -404,6 +404,12 @@ body:has(main:not(.home-page)) > .home-page {
     overflow: hidden;
   }
 
+  .menu-title {
+    padding: 0.125rem;
+    font-size: clamp(0.62rem, 2.8svh, 0.78rem);
+    overflow-wrap: anywhere;
+  }
+
   .menu-photo,
   .menu-ring {
     position: absolute;
@@ -464,6 +470,12 @@ body:has(main:not(.home-page)) > .home-page {
 
 /* Brede desktop-site viewports with a portrait aspect ratio */
 @media (min-width: 851px) and (max-aspect-ratio: 3/4) {
+  .menu-title {
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    overflow-wrap: anywhere;
+  }
+
   .home-page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
