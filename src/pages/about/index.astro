@@ -922,7 +922,8 @@ import '../../styles/global.css';
   /* =====================================================================
      TELEFOON OP DESKTOPSTAND (touchscreen met bredere viewport)
      ===================================================================== */
-  @media (hover: none) and (pointer: coarse) and (min-width: 851px) {
+  @media (hover: none) and (pointer: coarse) and (min-width: 851px),
+    (min-width: 851px) and (max-aspect-ratio: 3/4) {
     .book-stage {
       --book-w: min(68vw, 68svh * 1.82, 1180px);
       --book-h: calc(var(--book-w) / 1.82);
@@ -1013,7 +1014,7 @@ import '../../styles/global.css';
   /* =====================================================================
      TELEFOON HORIZONTAAL (landscape, o.a. 844x390 — normaal én desktopstand)
      ===================================================================== */
-  @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+  @media (orientation: landscape) and (max-height: 520px) {
     .home-tab {
       top: 0.85rem;
       left: 1.25rem;

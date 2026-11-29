@@ -207,7 +207,7 @@ const tiles = [
     background: var(--tile-aqua);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 900px), (min-width: 901px) and (max-aspect-ratio: 3/4) {
     html:has(.projects-page),
     body:has(.projects-page) {
       height: auto;
@@ -294,10 +294,29 @@ const tiles = [
     }
   }
 
-  @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (orientation: landscape) and (max-height: 520px) {
+  @media (orientation: landscape) and (max-height: 520px) {
+    .projects-page {
+      padding-bottom: 1.25rem;
+    }
+
+    .projects-content {
+      width: min(92%, 1200px);
+      padding-top: 4.5rem;
+    }
+
+    .projects-content h1 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(0.45rem, 1vw, 0.8rem);
+    }
+
     .project-tile-title {
-      padding: 10%;
-      font-size: clamp(0.68rem, 6.8cqw, 1rem);
+      padding: 8%;
+      font-size: clamp(0.68rem, 7.5cqw, 1rem);
       line-height: 1.15;
     }
   }

@@ -397,7 +397,7 @@ import '../../../styles/global.css';
     object-fit: cover;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 900px), (min-width: 901px) and (max-aspect-ratio: 3/4) {
     .muse-content,
     .muse-process {
       width: min(86%, 760px);
@@ -581,6 +581,36 @@ import '../../../styles/global.css';
 
     .prototype-photo-grid img {
       aspect-ratio: 0.88;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 600px) {
+    .muse-content,
+    .muse-process {
+      width: min(92%, 980px);
+    }
+
+    .muse-content {
+      padding-top: clamp(4rem, 14svh, 5rem);
+    }
+
+    .muse-intro {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      align-items: center;
+    }
+
+    .muse-story {
+      gap: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: clamp(1.5rem, 4svh, 2.5rem);
+      padding-bottom: clamp(1.5rem, 4svh, 2.5rem);
+    }
+
+    .muse-process {
+      padding-top: clamp(2rem, 4svh, 3rem);
+    }
+
+    .muse-process-section {
+      margin-bottom: clamp(2rem, 5svh, 3.5rem);
     }
   }
 </style>

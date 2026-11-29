@@ -347,10 +347,10 @@ body:has(main:not(.home-page)) > .home-page {
   }
 }
 
-/* ALLEEN TELEFOON IN LIGGENDE STAND (landscape), inclusief desktopstand op lage hoogte */
-@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+/* Compacte navigatie en hero voor korte landscape viewports */
+@media (orientation: landscape) and (max-height: 520px) {
   .home-page {
-    grid-template-columns: 22vw minmax(0, 1fr);
+    grid-template-columns: clamp(7.5rem, 20vw, 14rem) minmax(0, 1fr);
     grid-template-rows: 100svh;
     height: 100svh;
     min-height: 100svh;
@@ -376,7 +376,7 @@ body:has(main:not(.home-page)) > .home-page {
     align-content: center;
     width: 100%;
     height: auto;
-    gap: 0.55rem;
+    gap: clamp(0.25rem, 1.5svh, 0.55rem);
   }
 
   .menu-item,
@@ -385,8 +385,8 @@ body:has(main:not(.home-page)) > .home-page {
     position: relative;
     display: grid;
     place-items: center;
-    width: 24svh;
-    height: 24svh;
+    width: min(18svh, 6rem);
+    height: min(18svh, 6rem);
     aspect-ratio: 1 / 1;
     margin: 0;
     padding: 0;
@@ -438,13 +438,6 @@ body:has(main:not(.home-page)) > .home-page {
   }
 
   .hero-tape {
-    top: 11%;
-    left: 48%;
-    width: 24%;
-    transform: translate(-50%, 0) scale(0.83);
-  }
-
-  .hero-tape {
     top: 15%;
     left: 50%;
     width: 29%;
@@ -453,7 +446,8 @@ body:has(main:not(.home-page)) > .home-page {
   .hero-title {
     top: 0;
   }
-.portfolio-wordmark,
+
+  .portfolio-wordmark,
   .designer-name {
     font-size: clamp(0.65rem, 1.15vw, 1rem);
     right: 2%;
@@ -466,5 +460,57 @@ body:has(main:not(.home-page)) > .home-page {
   .designer-name {
     bottom: 3.5%;
   }
+}
 
+/* Brede desktop-site viewports with a portrait aspect ratio */
+@media (min-width: 851px) and (max-aspect-ratio: 3/4) {
+  .home-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100svh;
+    min-height: 100svh;
+    padding-bottom: max(3.5rem, env(safe-area-inset-bottom));
+  }
+
+  .home-menu {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    padding: max(1.35rem, env(safe-area-inset-top)) 0.75rem 1.35rem;
+  }
+
+  .menu-items {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    gap: clamp(1rem, 4.5vw, 1.75rem);
+  }
+
+  .menu-item {
+    width: min(27vw, 7.2rem);
+    height: min(27vw, 7.2rem);
+  }
+
+  .hero-collage {
+    grid-column: 1;
+    grid-row: 2;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .portrait-panel {
+    height: 100%;
+  }
+
+  .hero-art {
+    top: 50%;
+    left: 50%;
+    width: min(88vw, 60svh, 38rem);
+  }
+
+  .portfolio-wordmark,
+  .designer-name {
+    font-size: clamp(0.8rem, 3vw, 1.3rem);
+    right: 3%;
+  }
 }

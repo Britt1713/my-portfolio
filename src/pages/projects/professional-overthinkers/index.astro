@@ -414,7 +414,7 @@ import '../../../styles/global.css';
     object-fit: cover;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 900px), (min-width: 901px) and (max-aspect-ratio: 3/4) {
     .overthinkers-content,
     .overthinkers-process {
       width: min(86%, 760px);
@@ -599,6 +599,36 @@ import '../../../styles/global.css';
       height: auto;
       aspect-ratio: 0.8;
       object-fit: contain;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 600px) {
+    .overthinkers-content,
+    .overthinkers-process {
+      width: min(92%, 980px);
+    }
+
+    .overthinkers-content {
+      padding-top: clamp(4rem, 14svh, 5rem);
+    }
+
+    .overthinkers-intro {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      align-items: center;
+    }
+
+    .overthinkers-story {
+      gap: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: clamp(1.5rem, 4svh, 2.5rem);
+      padding-bottom: clamp(1.5rem, 4svh, 2.5rem);
+    }
+
+    .overthinkers-process {
+      padding-top: clamp(2rem, 4svh, 3rem);
+    }
+
+    .overthinkers-process-section {
+      margin-bottom: clamp(2rem, 5svh, 3.5rem);
     }
   }
 </style>

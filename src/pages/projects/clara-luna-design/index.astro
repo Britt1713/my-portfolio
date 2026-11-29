@@ -246,7 +246,7 @@ import '../../../styles/global.css';
     object-fit: cover;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 900px), (min-width: 901px) and (max-aspect-ratio: 3/4) {
     .clara-content {
       width: min(86%, 760px);
       padding-top: 6rem;
@@ -367,6 +367,32 @@ import '../../../styles/global.css';
       height: 100%;
       aspect-ratio: 0.78;
       margin: 0;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 600px) {
+    .clara-content,
+    .clara-gallery {
+      width: min(92%, 980px);
+    }
+
+    .clara-content {
+      padding-top: clamp(4rem, 14svh, 5rem);
+    }
+
+    .clara-intro {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      align-items: center;
+    }
+
+    .clara-story {
+      gap: clamp(1rem, 2.5vw, 1.5rem);
+      margin-top: clamp(1.5rem, 4svh, 2.5rem);
+      padding-bottom: clamp(1.5rem, 4svh, 2.5rem);
+    }
+
+    .clara-gallery {
+      padding: clamp(2rem, 4svh, 3rem) 0;
     }
   }
 </style>
