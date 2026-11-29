@@ -273,6 +273,33 @@ body:has(main:not(.home-page)) > .home-page {
   }
 }
 
+/* Telefoon op desktopstand + horizontaal (breed én laag) */
+  @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (orientation: landscape) and (max-height: 520px) {
+    .home-page {
+      grid-template-columns: 20vw minmax(0, 1fr);
+      height: 100svh;
+    }
+
+    .menu-items {
+      gap: 0.35rem;
+    }
+
+    .menu-item {
+      width: min(14vw, 22svh);
+      height: min(14vw, 22svh);
+    }
+
+    .portrait-panel {
+      height: 100svh;
+    }
+
+    .hero-art {
+      top: 50%;
+      left: 50%;
+      width: min(46vw, 76svh);
+    }
+  }
+
 /* Standaard mobiele weergave (<= 850px) */
 @media (max-width: 850px) {
   .home-page {

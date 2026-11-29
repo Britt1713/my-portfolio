@@ -1023,6 +1023,37 @@ import '../../styles/global.css';
     }
   }
 
+  /* Telefoon op desktopstand + horizontaal (breed én laag) */
+  @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (orientation: landscape) and (max-height: 520px) {
+    .book-stage {
+      --book-w: min(62vw, 62svh * 1.82, 1180px);
+      --book-h: calc(var(--book-w) / 1.82);
+      padding: 2.2rem 2vw 0.4rem;
+    }
+
+    .book-assembly {
+      width: var(--book-w);
+    }
+
+    .about-book-page[data-state='2'] .book-assembly {
+      transform: translateX(10%);
+    }
+
+    .about-book-page[data-state='3'] .book-assembly {
+      transform: translateX(48%);
+    }
+
+    .gallery-stage-nav {
+      left: calc(50% - var(--book-w) * 0.43 + 1.2rem);
+      bottom: calc((100% - 2.2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem + 1rem);
+    }
+
+    .cover-link {
+      right: calc(50% - var(--book-w) / 2 + var(--book-w) * 0.015);
+      bottom: 0.75rem;
+    }
+  }
+
   /* =====================================================================
      TELEFOON NORMAAL MAAR HORIZONTAAL GEDRAAID (landscape)
      ===================================================================== */
