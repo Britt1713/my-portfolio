@@ -31,12 +31,12 @@ import '../../../styles/global.css';
             <dd>Individual project</dd>
           </div>
           <div>
-            <dt>Tools &amp; software</dt>
-            <dd>SolidWorks / Adobe Illustrator / Adobe InDesign / Silhouette</dd>
-          </div>
-          <div>
             <dt>Key skills</dt>
             <dd>User Research / Concept Development / Textile Techniques / Pattern Making / Interaction Design</dd>
+          </div>
+          <div>
+            <dt>Tools &amp; software</dt>
+            <dd>SolidWorks / Adobe Illustrator / Adobe InDesign / Silhouette</dd>
           </div>
         </dl>
       </section>
@@ -466,8 +466,8 @@ import '../../../styles/global.css';
     }
 
     .overthinkers-header h1 {
-      margin-bottom: 1rem;
-      font-size: clamp(1.75rem, 8vw, 2.8rem);
+      margin-bottom: 1.25rem;
+      font-size: clamp(2.1rem, 8.8vw, 3.2rem);
     }
 
     .overthinkers-intro,
@@ -476,26 +476,45 @@ import '../../../styles/global.css';
     }
 
     .overthinkers-intro {
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
+    /* 1. Info-tekst direct onder de titel met extra witruimte richting de foto */
     .overthinkers-metadata {
+      order: 1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 0.9rem 1.25rem;
+      margin: 0.75rem 0 1.75rem;
+    }
+
+    .overthinkers-metadata > div {
+      min-width: 0;
     }
 
     .overthinkers-metadata dt {
-      margin-bottom: 0.35rem;
-      font-size: 0.72rem;
+      margin-bottom: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
 
     .overthinkers-metadata dd {
-      font-size: 0.78rem;
-      overflow-wrap: anywhere;
+      font-size: 0.72rem;
+      line-height: 1.38;
+      overflow-wrap: break-word;
     }
 
+    /* 2. Eerste productfoto boven de project-uitlegtekst */
+    .overthinkers-hero-image {
+      order: 2;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    /* 3. Project-uitlegtekst + tweede productfoto eronder */
     .overthinkers-story {
-      gap: 0;
+      gap: 1.75rem;
       margin-top: 2rem;
       padding-bottom: 2.5rem;
     }
@@ -506,27 +525,80 @@ import '../../../styles/global.css';
     }
 
     .overthinkers-story-image {
-      width: min(100%, 28rem);
-      margin: 0 auto;
+      width: 100%;
+      aspect-ratio: 1;
+      margin: 0;
     }
 
     .overthinkers-process {
-      padding-top: 3rem;
+      padding-top: 2.5rem;
     }
 
     .overthinkers-process-section {
-      margin-bottom: 3.5rem;
+      margin-bottom: 3rem;
     }
 
     .overthinkers-process-section h2 {
-      font-size: clamp(1.35rem, 6vw, 2rem);
+      margin-bottom: 1rem;
+      font-size: clamp(1.5rem, 7vw, 2.2rem);
     }
 
     .overthinkers-concept-gallery,
-    .overthinkers-material-gallery,
-    .overthinkers-prototype-gallery {
+    .overthinkers-material-gallery {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.6rem;
+    }
+
+    .overthinkers-concept-gallery img {
+      height: auto;
+      aspect-ratio: 0.78;
+      object-fit: cover;
+    }
+
+    .overthinkers-concept-gallery img:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    .overthinkers-material-gallery img:last-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 1.35;
+      transform: rotate(180deg);
+    }
+
+    .overthinkers-prototype-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 0.6rem;
+    }
+
+    .overthinkers-prototype-gallery > img:nth-child(1),
+    .overthinkers-prototype-gallery > img:nth-child(2) {
+      height: 100%;
+      aspect-ratio: 0.72;
+    }
+
+    .prototype-stacked-pair {
+      gap: 0.6rem;
+    }
+
+    .prototype-stacked-pair img:first-child {
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    .prototype-stacked-pair img:last-child {
+      height: auto;
+      aspect-ratio: 1.45;
+      object-fit: cover;
+    }
+
+    .overthinkers-prototype-gallery > img:last-child {
+      height: auto;
+      aspect-ratio: 0.8;
+      object-fit: contain;
     }
   }
 </style>

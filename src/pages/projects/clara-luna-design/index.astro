@@ -31,12 +31,12 @@ import '../../../styles/global.css';
             <dd>Co-ownership</dd>
           </div>
           <div>
-            <dt>Tools &amp; software</dt>
-            <dd>Adobe Illustrator</dd>
-          </div>
-          <div>
             <dt>Key skills</dt>
             <dd>Graphic Design / Illustration / Branding / Print Production / Customer Relations</dd>
+          </div>
+          <div>
+            <dt>Tools &amp; software</dt>
+            <dd>Adobe Illustrator</dd>
           </div>
         </dl>
       </section>
@@ -150,7 +150,7 @@ import '../../../styles/global.css';
   }
 
   .clara-header h1 {
-    margin: 0 0 clamp(1.1rem, 2vw, 1.75rem);
+    margin: 0 0 clamp(1.2rem, 2.2vw, 1.85rem);
     color: var(--clara-aqua);
     font-family: 'Vipnagorgialla', sans-serif;
     font-size: clamp(1.75rem, 2.75vw, 2.85rem);
@@ -162,7 +162,7 @@ import '../../../styles/global.css';
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(16rem, 1fr);
     align-items: start;
-    gap: clamp(2.5rem, 3vw, 5rem);
+    gap: clamp(2.5rem, 4.5vw, 5rem);
   }
 
   .clara-hero-image {
@@ -234,7 +234,7 @@ import '../../../styles/global.css';
     width: min(64%, 980px);
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
-    gap: clamp(0.85rem, 1.4vw, 1.35rem);
+    gap: clamp(0.65rem, 1.1vw, 1rem);
     margin: 0 auto;
     padding: clamp(3rem, 5vw, 4.5rem) 0;
   }
@@ -250,10 +250,6 @@ import '../../../styles/global.css';
     .clara-content {
       width: min(86%, 760px);
       padding-top: 6rem;
-    }
-
-    .clara-header h1 {
-      font-size: clamp(2.8rem, 6.5vw, 4.8rem);
     }
 
     .clara-intro {
@@ -273,7 +269,7 @@ import '../../../styles/global.css';
     }
 
     .clara-gallery {
-      width: 86%;
+      width: min(86%, 760px);
       gap: 0.8rem;
     }
   }
@@ -295,7 +291,7 @@ import '../../../styles/global.css';
     }
 
     .clara-header h1 {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       font-size: clamp(2.5rem, 11vw, 3.7rem);
     }
 
@@ -305,25 +301,45 @@ import '../../../styles/global.css';
     }
 
     .clara-intro {
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
+    /* 1. Info-tekst direct onder de titel */
     .clara-metadata {
+      order: 1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 0.9rem 1.25rem;
+      margin: 0.75rem 0 1.75rem;
+    }
+
+    .clara-metadata > div {
+      min-width: 0;
     }
 
     .clara-metadata dt {
-      margin-bottom: 0.35rem;
-      font-size: 0.72rem;
+      margin-bottom: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
 
     .clara-metadata dd {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      line-height: 1.38;
+      overflow-wrap: break-word;
     }
 
+    /* 2. Eerste productfoto boven de project-uitlegtekst */
+    .clara-hero-image {
+      order: 2;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    /* 3. Project-uitlegtekst + tweede productfoto eronder */
     .clara-story {
-      gap: 1rem;
+      gap: 1.75rem;
       margin-top: 2rem;
       padding-bottom: 2.5rem;
     }
@@ -334,21 +350,23 @@ import '../../../styles/global.css';
     }
 
     .clara-story-image {
-      width: min(100%, 28rem);
-      margin: 0 auto;
+      width: 100%;
+      aspect-ratio: 1;
+      margin: 0;
     }
 
     .clara-gallery {
       width: calc(100% - 2.25rem);
-      grid-template-columns: 1fr;
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
       padding: 2.5rem 0;
     }
 
     .clara-gallery img {
-      width: min(100%, 28rem);
-      aspect-ratio: 0.85;
-      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 0.78;
+      margin: 0;
     }
   }
 </style>

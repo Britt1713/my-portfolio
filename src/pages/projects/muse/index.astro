@@ -31,12 +31,12 @@ import '../../../styles/global.css';
             <dd>Individual project</dd>
           </div>
           <div>
-            <dt>Tools &amp; software</dt>
-            <dd>SolidWorks / Adobe Illustrator / Adobe InDesign / Tasker</dd>
-          </div>
-          <div>
             <dt>Key skills</dt>
             <dd>User Research / Product Development / CAD / Prototyping / Experience Design / Business Modelling</dd>
+          </div>
+          <div>
+            <dt>Tools &amp; software</dt>
+            <dd>SolidWorks / Adobe Illustrator / Adobe InDesign / Tasker</dd>
           </div>
         </dl>
       </section>
@@ -377,7 +377,8 @@ import '../../../styles/global.css';
     gap: clamp(0.65rem, 1.1vw, 1rem);
   }
 
-  .prototype-development-board {
+  .prototype-gallery .prototype-development-board {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: auto;
@@ -449,40 +450,62 @@ import '../../../styles/global.css';
     }
 
     .muse-content {
+      display: block;
       padding-top: 4.5rem;
     }
 
     .muse-header h1 {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       font-size: clamp(2.5rem, 11vw, 3.7rem);
     }
 
     .muse-intro,
     .muse-story,
     .prototype-gallery {
+      display: grid;
       grid-template-columns: 1fr;
     }
 
     .muse-intro {
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
+    /* 1. Info-tekst direct onder de titel met extra witruimte richting de foto */
     .muse-metadata {
+      order: 1;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 0.9rem 1.25rem;
+      margin: 0.75rem 0 1.75rem;
+    }
+
+    .muse-metadata > div {
+      min-width: 0;
     }
 
     .muse-metadata dt {
-      margin-bottom: 0.35rem;
-      font-size: 0.72rem;
+      margin-bottom: 0.25rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
     }
 
     .muse-metadata dd {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
+      line-height: 1.38;
+      overflow-wrap: break-word;
     }
 
+    /* 2. Eerste productfoto boven de project-uitlegtekst */
+    .muse-hero-image {
+      order: 2;
+      width: 100%;
+      aspect-ratio: 1;
+    }
+
+    /* 3. Project-uitlegtekst + tweede productfoto eronder */
     .muse-story {
-      gap: 1rem;
+      gap: 1.75rem;
       margin-top: 2rem;
       padding-bottom: 2.5rem;
     }
@@ -493,8 +516,9 @@ import '../../../styles/global.css';
     }
 
     .muse-story-image {
-      width: min(100%, 28rem);
-      margin: 0 auto;
+      width: 100%;
+      aspect-ratio: 1;
+      margin: 0;
     }
 
     .muse-process {
@@ -515,26 +539,44 @@ import '../../../styles/global.css';
       gap: 0.6rem;
     }
 
-    .concept-gallery img:last-child {
-      grid-column: auto;
+    /* Concept exploration: 2 staande schetsen naast elkaar, 3e brede schets over de volle breedte eronder */
+    .concept-gallery img {
       aspect-ratio: 0.72;
+      height: auto;
     }
 
+    .concept-gallery img:last-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 1.55;
+    }
+
+    /* Technical development: 2 staande renders naast elkaar, brede technische tekening over de volle breedte eronder */
     .technical-section h2 {
       text-align: left;
     }
 
+    .technical-gallery img:nth-child(1) {
+      order: 1;
+      aspect-ratio: 1;
+    }
+
+    .technical-gallery img:nth-child(3) {
+      order: 2;
+      aspect-ratio: 1;
+    }
+
     .technical-gallery img:nth-child(2) {
-      aspect-ratio: 1.08;
-    }
-
-    .technical-gallery img:last-child {
+      order: 3;
       grid-column: 1 / -1;
-      aspect-ratio: 1.5;
+      aspect-ratio: 1.65;
     }
 
-    .prototype-development-board {
-      aspect-ratio: 0.95;
+    .prototype-gallery .prototype-development-board {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
     }
 
     .prototype-photo-grid img {
