@@ -325,7 +325,7 @@ body:has(main:not(.home-page)) > .home-page {
 
   .hero-star {
     top: 5%;
-    transform: translateX(-2%) scale(0.84);
+    transform: translateX(-2%) scale(0.82);
   }
 
   .hero-title {
