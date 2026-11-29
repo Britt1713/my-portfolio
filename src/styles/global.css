@@ -276,17 +276,29 @@ body:has(main:not(.home-page)) > .home-page {
 /* Telefoon op desktopstand + horizontaal (breed én laag) */
   @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (orientation: landscape) and (max-height: 520px) {
     .home-page {
-      grid-template-columns: 20vw minmax(0, 1fr);
+      grid-template-columns: 22vw minmax(0, 1fr);
       height: 100svh;
     }
 
+    .home-menu {
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 0.75rem;
+    }
+
     .menu-items {
-      gap: 0.35rem;
+      width: auto;
+      height: auto;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
     }
 
     .menu-item {
-      width: min(14vw, 22svh);
-      height: min(14vw, 22svh);
+      flex: 0 0 auto;
+      width: min(19svh, 11vw);
+      height: min(19svh, 11vw);
     }
 
     .portrait-panel {
@@ -296,7 +308,17 @@ body:has(main:not(.home-page)) > .home-page {
     .hero-art {
       top: 50%;
       left: 50%;
-      width: min(46vw, 76svh);
+      width: min(54vw, 88svh);
+    }
+
+    .hero-star {
+      transform: translate(-2%, 1%) scale(0.84);
+    }
+
+    .hero-tape {
+      top: 16%;
+      left: 50%;
+      width: 26%;
     }
   }
 

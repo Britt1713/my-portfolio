@@ -1043,9 +1043,53 @@ import '../../styles/global.css';
       transform: translateX(48%);
     }
 
+    /* Gele pagina: tekst en afbeelding groter */
+    .story-sheet {
+      padding: 3.8cqw 3.6cqw 4.4cqw 7.8cqw;
+    }
+
+    .story-heading h1 {
+      font-size: 5.4cqw;
+    }
+
+    .story-copy {
+      font-size: 1.62cqw;
+      line-height: 1.44;
+    }
+
+    .portrait-wrap {
+      width: 96%;
+    }
+
+    /* Blauwe pagina: foto's groter richting sterren en tape */
+    .gallery-sheet {
+      padding: 2.2rem 2.8rem;
+    }
+
+    .photo-gallery {
+      width: 98%;
+      gap: 1.2rem;
+    }
+
+    .photo-gallery img {
+      aspect-ratio: 0.7;
+    }
+
+    /* Terugknop linksonder met spacing + dunnere cirkel */
     .gallery-stage-nav {
-      left: calc(50% - var(--book-w) * 0.43 + 1.2rem);
-      bottom: calc((100% - 2.2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem + 1rem);
+      left: calc(50% - var(--book-w) * 0.43 + 2.2rem);
+      bottom: calc((100% - 2.2rem - 0.4rem - var(--book-h)) / 2 + 0.4rem + 1.8rem);
+      gap: 0.75rem;
+    }
+
+    .gallery-stage-nav .nav-circle {
+      width: 1.85rem;
+      height: 1.85rem;
+      border-width: 1px;
+    }
+
+    .gallery-stage-nav .nav-circle svg {
+      stroke-width: 1.3;
     }
 
     .cover-link {

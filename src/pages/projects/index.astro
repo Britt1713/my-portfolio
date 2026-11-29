@@ -81,7 +81,7 @@ const tiles = [
     --tile-navy: #172332;
     --tile-aqua: #a4e1dc;
     display: flex;
-    align-items: center; /* Centreert de titel + grid verticaal op het scherm */
+    align-items: center;
     justify-content: center;
     height: 100svh;
     padding: 1.5rem 0;
@@ -118,7 +118,6 @@ const tiles = [
     margin: 0 0 clamp(1rem, 2.5vh, 1.75rem) 0.5%;
     color: #a4e1dc;
     font-family: 'Vipnagorgialla', sans-serif;
-    /* Titel een maatje kleiner en verfijnder */
     font-size: clamp(1.75rem, 3.3vw, 3.5rem);
     font-weight: 400;
     letter-spacing: 0.01em;
@@ -139,7 +138,7 @@ const tiles = [
     aspect-ratio: 1;
     border-radius: clamp(0.75rem, 1.6vw, 2rem);
     background: #232220;
-    container-type: inline-size; 
+    container-type: inline-size;
   }
 
   a.project-tile {
@@ -169,7 +168,6 @@ const tiles = [
     box-sizing: border-box;
     color: #fff;
     font-family: 'Vipnagorgialla', sans-serif;
-    /* 9.5cqw = 9.5% van de breedte van één tegel, past altijd voor zowel korte als lange titels */
     font-size: clamp(0.85rem, 9.5cqw, 1.6rem);
     line-height: 1.2;
     text-align: center;
@@ -238,13 +236,12 @@ const tiles = [
       gap: clamp(0.65rem, 1.5vw, 1rem);
     }
 
-    /* Wissel op mobiel/tablet de donkerblauwe tegel en Remunjs Pakketje om */
     .projects-grid > :nth-child(1) { order: 1; }
     .projects-grid > :nth-child(2) { order: 3; }
     .projects-grid > :nth-child(3) { order: 2; }
-    .projects-grid > :nth-child(6) { order: 4; } /* Donkerblauwe tegel */
+    .projects-grid > :nth-child(6) { order: 4; }
     .projects-grid > :nth-child(5) { order: 5; }
-    .projects-grid > :nth-child(4) { order: 6; } /* Remunjs Pakketje */
+    .projects-grid > :nth-child(4) { order: 6; }
     .projects-grid > :nth-child(7) { order: 7; }
     .projects-grid > :nth-child(8) { order: 8; }
 
@@ -292,7 +289,16 @@ const tiles = [
 
     .project-tile-title {
       opacity: 1;
+      font-size: clamp(0.75rem, 7.5cqw, 1.15rem);
       text-shadow: 0 1px 8px #17233255;
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (orientation: landscape) and (max-height: 520px) {
+    .project-tile-title {
+      padding: 10%;
+      font-size: clamp(0.68rem, 6.8cqw, 1rem);
+      line-height: 1.15;
     }
   }
 </style>
