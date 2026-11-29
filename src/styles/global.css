@@ -343,4 +343,51 @@ body:has(main:not(.home-page)) > .home-page {
     font-size: clamp(0.8rem, 3vw, 1.3rem);
     right: 3%;
   }
+
+  /* ALLEEN TELEFOON IN LIGGENDE STAND (landscape), zonder laptop/portrait te wijzigen */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  .home-page {
+    grid-template-columns: 20vw minmax(0, 1fr);
+    height: 100svh;
+  }
+
+  .menu-items {
+    gap: 0.4rem;
+  }
+
+  .menu-item {
+    width: min(14vw, 22svh);
+    height: min(14vw, 22svh);
+  }
+
+  .portrait-panel {
+    height: 100svh;
+  }
+
+  .hero-art {
+    top: 52%;
+    left: 50%;
+    width: min(46vw, 78svh);
+  }
+
+  .hero-star {
+    transform: translate(-3%, 2%) scale(0.76);
+  }
+
+  .hero-tape {
+    top: 17%;
+    left: 49%;
+    width: 24%;
+  }
+
+  .hero-title {
+    top: 2%;
+  }
+
+  .portfolio-wordmark,
+  .designer-name {
+    font-size: clamp(0.85rem, 1.5vw, 1.35rem);
+    right: 2%;
+  }
+ }
 }
