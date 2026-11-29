@@ -942,7 +942,7 @@ import '../../styles/global.css';
     }
 
     .about-book-page[data-state='3'] .book-assembly {
-      transform: translateX(50%);
+      transform: translateX(84%);
     }
 
     .story-sheet {
@@ -983,7 +983,9 @@ import '../../styles/global.css';
     }
 
     .gallery-stage-nav {
-      left: calc(50% - var(--book-w) * 0.44 + 1.5rem);
+      --book-w: min(68vw, 68svh * 1.82, 1180px);
+      --book-h: calc(var(--book-w) / 1.82);
+      left: calc(50% - var(--book-w) * 0.66 + 1.5rem);
       bottom: calc((100% - 3.5rem - 1rem - var(--book-h)) / 2 + 1rem + 1.2rem);
       gap: calc(var(--book-w) * 0.0115);
       font-size: calc(var(--book-w) * 0.013);
