@@ -26,7 +26,9 @@
   --paper: #fdfcf9;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -343,21 +345,41 @@ body:has(main:not(.home-page)) > .home-page {
     font-size: clamp(0.8rem, 3vw, 1.3rem);
     right: 3%;
   }
+}
 
-  /* ALLEEN TELEFOON IN LIGGENDE STAND (landscape), zonder laptop/portrait te wijzigen */
-@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+/* ALLEEN TELEFOON IN LIGGENDE STAND (landscape), zonder laptop/portrait te wijzigen */
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
   .home-page {
     grid-template-columns: 20vw minmax(0, 1fr);
+    grid-template-rows: 1fr;
     height: 100svh;
+    min-height: 100svh;
+    padding-bottom: 0;
+  }
+
+  .home-menu {
+    grid-column: 1;
+    grid-row: 1;
+    height: 100%;
+    padding: 0.5rem;
   }
 
   .menu-items {
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
     gap: 0.4rem;
   }
 
   .menu-item {
     width: min(14vw, 22svh);
     height: min(14vw, 22svh);
+  }
+
+  .hero-collage {
+    grid-column: 2;
+    grid-row: 1;
+    height: 100%;
   }
 
   .portrait-panel {
@@ -371,6 +393,7 @@ body:has(main:not(.home-page)) > .home-page {
   }
 
   .hero-star {
+    top: 0;
     transform: translate(-3%, 2%) scale(0.76);
   }
 
@@ -389,5 +412,4 @@ body:has(main:not(.home-page)) > .home-page {
     font-size: clamp(0.85rem, 1.5vw, 1.35rem);
     right: 2%;
   }
- }
 }
