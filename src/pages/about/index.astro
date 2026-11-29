@@ -5,7 +5,10 @@ import '../../styles/global.css';
 
 <SiteLayout title="About Me — Britt Joosten">
   <main class="about-book-page" data-state="1">
-    <a class="home-tab" href="/">← Home</a>
+    <a class="home-tab" href="/">
+      <span class="home-arrow" aria-hidden="true">←</span>
+      <span>Home</span>
+    </a>
 
     <div class="book-stage">
       <div class="book-assembly" id="bookAssembly">
@@ -102,6 +105,14 @@ import '../../styles/global.css';
               src="/images/silver-clips_0007_Layer-10.png"
               alt=""
             />
+
+            <!-- Navigatie op Pagina 3 voor mobiel (draait netjes mee met het blad) -->
+            <div class="mobile-gallery-corner-nav">
+              <button type="button" class="nav-circle" data-goto="2" aria-label="Previous notebook page">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+              </button>
+              <span class="page-counter">03 / 03</span>
+            </div>
           </div>
         </div>
 
@@ -124,13 +135,13 @@ import '../../styles/global.css';
             <img class="cover-button" src="/images/Button%202.png" alt="" />
           </div>
 
-          <!-- Binnenkant van de kaft (ligt op de linkerhelft; op Spread 3 legt de teal pagina zich hier bovenop) -->
+          <!-- Binnenkant van de kaft -->
           <div class="leaf-face leaf-back cover-inner-flap" aria-hidden="true">
             <img src="/images/imageskk.jpg" alt="" />
           </div>
         </div>
 
-        <!-- CENTRALE RINGBAND (blijft altijd op de middelste rug tussen linker- en rechterpagina liggen) -->
+        <!-- CENTRALE RINGBAND -->
         <img
           class="rings center-rings"
           src="/images/jump%20rings.png"
@@ -143,7 +154,7 @@ import '../../styles/global.css';
         Open notebook <span aria-hidden="true">→</span>
       </button>
 
-      <!-- Vaste navigatie voor Pagina 3 (buiten 3D-rotatie zodat hij altijd 100% klikbaar is) -->
+      <!-- Vaste navigatie voor Pagina 3 (Desktop & Tablet) -->
       <div class="gallery-stage-nav" aria-label="Gallery navigation">
         <button type="button" class="nav-circle" data-goto="2" aria-label="Previous notebook page">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
@@ -189,7 +200,6 @@ import '../../styles/global.css';
       current = target;
       updateUI(target);
 
-      // Verschuiven van het boekje en omslaan van het blad gebeuren op exact hetzelfde moment
       page.setAttribute('data-state', String(target));
       leafCover?.classList.toggle('is-flipped', target >= 2);
       leafStory?.classList.toggle('is-flipped', target === 3);
@@ -260,11 +270,20 @@ import '../../styles/global.css';
     top: 1.75rem;
     left: 2rem;
     z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
     color: var(--navy);
-    font: 0.85rem 'Vipnagorgialla', sans-serif;
+    font: 0.85rem/1 'Vipnagorgialla', sans-serif;
     letter-spacing: 0.06em;
     text-decoration: none;
     text-transform: uppercase;
+  }
+
+  .home-arrow {
+    display: inline-block;
+    line-height: 1;
+    transform: translateY(-0.04em);
   }
 
   .home-tab:hover,
@@ -370,7 +389,7 @@ import '../../styles/global.css';
     pointer-events: auto;
   }
 
-  /* --- BLAD 1 VOORKANT: NAVY COVER (Laptop origineel: ster steekt mooi uit) --- */
+  /* --- BLAD 1 VOORKANT: NAVY COVER --- */
   .cover-board {
     background: var(--navy);
     box-shadow: 0 20px 45px rgba(25, 36, 50, 0.16);
@@ -450,7 +469,7 @@ import '../../styles/global.css';
     object-fit: cover;
   }
 
-  /* --- BLAD 2 VOORKANT: GELE STORY SHEET (Laptop origineel) --- */
+  /* --- BLAD 2 VOORKANT: GELE STORY SHEET --- */
   .story-sheet {
     display: grid;
     grid-template-columns: 1fr 1fr 0.78fr;
@@ -588,7 +607,7 @@ import '../../styles/global.css';
     box-shadow: 14px 20px 45px rgba(25, 36, 50, 0.14);
   }
 
-  /* --- NAVIGATIE (Laptop origineel) --- */
+  /* --- NAVIGATIE --- */
   .cover-link {
     position: absolute;
     right: 4vw;
@@ -619,6 +638,10 @@ import '../../styles/global.css';
     font: 0.75rem 'Vipnagorgialla', sans-serif;
     transform: translateZ(60px);
     pointer-events: auto;
+  }
+
+  .mobile-gallery-corner-nav {
+    display: none;
   }
 
   .gallery-stage-nav {
@@ -714,7 +737,6 @@ import '../../styles/global.css';
       transform: translateX(94%);
     }
 
-    /* Foto + knoop rechts naast de tekst iets kleiner */
     .story-sheet {
       container-type: inline-size;
       grid-template-columns: 1fr 1fr 0.62fr;
@@ -745,7 +767,6 @@ import '../../styles/global.css';
       margin-bottom: 1.2cqw;
     }
 
-    /* Gele pagina: knopblok rechtsonder iets verder van de rand af (meer naar links) */
     .sheet-corner-nav {
       right: 4.6cqw;
       bottom: 2.6cqw;
@@ -753,7 +774,6 @@ import '../../styles/global.css';
       font-size: 1.3cqw;
     }
 
-    /* Blauwe pagina: knopblok linksonder iets verder van de rand af (meer naar rechts) */
     .gallery-stage-nav {
       left: calc(50% - var(--book-w) * 0.56 + var(--book-w) * 0.046);
       bottom: calc((100% - 3.5rem - 1rem - var(--book-h)) / 2 + 1rem + var(--book-w) * 0.026);
@@ -776,7 +796,6 @@ import '../../styles/global.css';
       height: calc(var(--book-w) * 0.0275);
     }
 
-    /* "Open notebook ->" uitgelijnd met de rechterrand van het boekje en dichter eronder */
     .cover-link {
       right: calc(50% - var(--book-w) / 2 + var(--book-w) * 0.015);
       bottom: calc((100% - 3.5rem - 1rem - var(--book-h)) / 2 + 1rem - 2.4rem);
@@ -784,90 +803,179 @@ import '../../styles/global.css';
     }
   }
 
-  /* Mobiel: rustige verticale weergave (standaard mobiele stand <= 850px) */
+  /* =====================================================================
+     MOBIEL (<= 850px):
+     - State 1: Kaft rechtop in het midden + "Open notebook" rechtsonder kaft
+     - State 2 & 3: Draait 90° (inclusief Home-knop) en zoomt in
+     ===================================================================== */
   @media (max-width: 850px) {
-    html:has(.about-book-page),
-    body:has(.about-book-page) {
-      height: auto;
-      overflow-y: auto;
+    .home-tab {
+      top: 0.85rem;
+      left: 1.25rem;
+      right: auto;
+      font-size: 0.78rem;
+      transform-origin: top left;
+      transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        top 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        left 800ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .about-book-page {
-      display: block;
-      height: auto;
-      min-height: 100svh;
-      padding: 4.5rem 1rem 3rem;
+    /* Wanneer het boekje gedraaid is (State 2 & 3), draait "<- HOME" mee naar rechtsboven, ruim boven het boekje */
+    .about-book-page:not([data-state='1']) .home-tab {
+      top: 0.85rem;
+      left: calc(100vw - 1.1rem);
+      transform: rotate(90deg);
     }
 
     .book-stage {
-      display: block;
-      padding: 0;
-      perspective: none;
+      --mobile-cover-w: min(82vw, 340px);
+      --mobile-cover-h: calc(var(--mobile-cover-w) / 1.82);
+      --open-zoom: 1.44;
+      padding: 4.2rem 1rem 0.5rem;
+      perspective: 2200px;
     }
 
     .book-assembly {
-      display: grid;
-      gap: 2rem;
-      width: 100%;
-      aspect-ratio: auto;
-      transform: none !important;
+      width: var(--mobile-cover-w);
+      aspect-ratio: 1.82;
+      transform-origin: center center;
+      transition: transform 1050ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .leaf,
+    /* State 1: Dichtgeklapte kaft netjes rechtop in het midden */
+    .about-book-page[data-state='1'] .book-assembly {
+      transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    /* State 2: Kwartslag gedraaid, ingezoomd + gele pagina opengeklapt */
+    .about-book-page[data-state='2'] .book-assembly {
+      transform: translateY(24%) rotate(90deg) scale(var(--open-zoom));
+    }
+
+    /* State 3: Kwartslag gedraaid, ingezoomd + teal galerij verder naar beneden geschoven */
+    .about-book-page[data-state='3'] .book-assembly {
+      transform: translateY(196%) rotate(90deg) scale(var(--open-zoom));
+    }
+
+    /* Voorkom dat de onderliggende kaft in State 3 kliks op de terugknop onderschept */
+    .about-book-page[data-state='3'] .leaf-cover {
+      pointer-events: none !important;
+      opacity: 0;
+      transition: opacity 250ms ease 500ms;
+    }
+
     .leaf-face,
-    .base-sheet {
-      position: relative;
-      inset: auto;
-      transform: none !important;
-      backface-visibility: visible;
-    }
-
-    .olive-sheet,
-    .center-rings,
-    .cover-link,
-    .sheet-corner-nav,
-    .gallery-stage-nav,
-    .book-dots {
-      display: none;
-    }
-
-    .cover-board {
-      aspect-ratio: 1.45;
-      border-radius: 2rem;
-    }
-
+    .base-sheet,
     .cover-inner-flap {
-      display: none;
+      border-radius: 1.4rem;
     }
 
+    /* Alleen de metalen tape weghalen op mobiel (knoop op de gele pagina blijft behouden!) */
+    .metal-tape {
+      display: none !important;
+    }
+
+    /* Tekst en foto op de gele pagina: tekst en portret iets groter, op gelijke bovenlijn */
     .story-sheet {
-      grid-template-columns: 1fr;
-      border-radius: 2rem;
-      padding: 2rem 1.5rem;
+      container-type: inline-size;
+      grid-template-columns: 1fr 1fr 0.68fr;
+      gap: 1.8cqw 2cqw;
+      padding: 4cqw 3.4cqw 4.2cqw 7.6cqw;
+    }
+
+    .portrait-wrap {
+      grid-column: 3;
+      grid-row: 2;
+      align-self: start;
+      width: 96%;
+      justify-self: center;
+      margin-top: 0.3cqw;
     }
 
     .story-heading,
     .story-copy {
-      grid-column: 1;
-      grid-template-columns: 1fr;
-      gap: 0.75rem;
+      gap: 2cqw;
     }
 
-    .portrait-wrap {
-      grid-column: 1;
-      grid-row: auto;
-      width: min(65%, 16rem);
-      margin: 1rem auto 0;
+    .story-heading h1 {
+      font-size: 5.3cqw;
+    }
+
+    .story-copy {
+      font-size: 1.68cqw;
+      line-height: 1.42;
+    }
+
+    .story-copy p {
+      margin-bottom: 0.95cqw;
+    }
+
+    /* Knoppen op de gele pagina */
+    .sheet-corner-nav {
+      right: 4.2cqw;
+      bottom: 2.6cqw;
+      gap: 1.1cqw;
+      font-size: 1.35cqw;
+    }
+
+    .nav-circle {
+      width: 3.1cqw;
+      height: 3.1cqw;
+      border-width: 1px;
+    }
+
+    /* Blauwe galerijpagina: foto's net iets compacter zodat sterren op de hoeken vallen */
+    .gallery-stage-nav {
+      display: none !important;
     }
 
     .gallery-sheet {
-      border-radius: 2rem;
-      padding: 2.5rem 1.5rem;
+      container-type: inline-size;
+      transform-style: preserve-3d;
+      padding: 5.5cqw 7.5cqw 6.5cqw 6.5cqw;
     }
 
     .photo-gallery {
-      grid-template-columns: 1fr;
-      width: 100%;
+      width: 86%;
+      gap: 2cqw;
+    }
+
+    .mobile-gallery-corner-nav {
+      position: absolute;
+      left: 8.5cqw;
+      bottom: 5.2cqw;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 1.1cqw;
+      color: var(--navy);
+      font: 1.35cqw 'Vipnagorgialla', sans-serif;
+      transform: translateZ(60px);
+      pointer-events: auto;
+    }
+
+    .mobile-gallery-corner-nav .nav-circle {
+      width: 3.4cqw;
+      height: 3.4cqw;
+      border-width: 1.2px;
+    }
+
+    /* "Open notebook ->" precies rechtsonder het gesloten boekje */
+    .cover-link {
+      right: calc(50% - var(--mobile-cover-w) / 2 + 0.35rem);
+      bottom: calc((100% - 4.2rem - 0.5rem - var(--mobile-cover-h)) / 2 + 0.3rem - 2.3rem);
+      transform: none;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .book-dots {
+      padding-bottom: 1rem;
+      gap: 0.6rem;
+    }
+
+    .dot {
+      width: 0.55rem;
+      height: 0.55rem;
     }
   }
-</style>
