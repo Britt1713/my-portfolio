@@ -350,7 +350,7 @@ body:has(main:not(.home-page)) > .home-page {
 /* Compacte navigatie en hero voor korte landscape viewports */
 @media (orientation: landscape) and (max-height: 520px) {
   .home-page {
-    grid-template-columns: clamp(7.5rem, 20vw, 14rem) minmax(0, 1fr);
+    grid-template-columns: clamp(8.5rem, 22vw, 15.5rem) minmax(0, 1fr);
     grid-template-rows: 100svh;
     height: 100svh;
     min-height: 100svh;
@@ -365,7 +365,7 @@ body:has(main:not(.home-page)) > .home-page {
     justify-content: center;
     width: 100%;
     height: 100%;
-    padding: 0.5rem 0;
+    padding: 0.5rem 0.25rem;
   }
 
   .menu-items {
@@ -376,7 +376,7 @@ body:has(main:not(.home-page)) > .home-page {
     align-content: center;
     width: 100%;
     height: auto;
-    gap: clamp(0.25rem, 1.5svh, 0.55rem);
+    gap: clamp(0.3rem, 1.6svh, 0.65rem);
   }
 
   .menu-item,
@@ -385,8 +385,8 @@ body:has(main:not(.home-page)) > .home-page {
     position: relative;
     display: grid;
     place-items: center;
-    width: min(18svh, 6rem);
-    height: min(18svh, 6rem);
+    width: min(22svh, 7.2rem);
+    height: min(22svh, 7.2rem);
     aspect-ratio: 1 / 1;
     margin: 0;
     padding: 0;
@@ -397,16 +397,16 @@ body:has(main:not(.home-page)) > .home-page {
   .menu-title {
     grid-area: 1 / 1;
     position: relative;
-    width: 85%;
-    height: 85%;
+    width: 88%;
+    height: 88%;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     overflow: hidden;
   }
 
   .menu-title {
-    padding: 0.125rem;
-    font-size: clamp(0.62rem, 2.8svh, 0.78rem);
+    padding: 0.25rem;
+    font-size: clamp(0.7rem, 3.2svh, 0.9rem);
     overflow-wrap: anywhere;
   }
 
@@ -432,10 +432,11 @@ body:has(main:not(.home-page)) > .home-page {
     height: 100svh;
   }
 
+  /* Hele blok met ster + tape + titel iets groter */
   .hero-art {
     top: 51%;
     left: 50%;
-    width: min(60vw, 96svh);
+    width: min(68vw, 106svh);
   }
 
   .hero-star {
@@ -465,64 +466,5 @@ body:has(main:not(.home-page)) > .home-page {
 
   .designer-name {
     bottom: 3.5%;
-  }
-}
-
-/* Brede desktop-site viewports with a portrait aspect ratio */
-@media (min-width: 851px) and (max-aspect-ratio: 3/4) {
-  .menu-title {
-    padding: 0.5rem;
-    font-size: 0.7rem;
-    overflow-wrap: anywhere;
-  }
-
-  .home-page {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-    height: 100svh;
-    min-height: 100svh;
-    padding-bottom: max(3.5rem, env(safe-area-inset-bottom));
-  }
-
-  .home-menu {
-    grid-column: 1;
-    grid-row: 1;
-    height: auto;
-    padding: max(1.35rem, env(safe-area-inset-top)) 0.75rem 1.35rem;
-  }
-
-  .menu-items {
-    width: 100%;
-    height: auto;
-    flex-direction: row;
-    gap: clamp(1rem, 4.5vw, 1.75rem);
-  }
-
-  .menu-item {
-    width: min(27vw, 7.2rem);
-    height: min(27vw, 7.2rem);
-  }
-
-  .hero-collage {
-    grid-column: 1;
-    grid-row: 2;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .portrait-panel {
-    height: 100%;
-  }
-
-  .hero-art {
-    top: 50%;
-    left: 50%;
-    width: min(88vw, 60svh, 38rem);
-  }
-
-  .portfolio-wordmark,
-  .designer-name {
-    font-size: clamp(0.8rem, 3vw, 1.3rem);
-    right: 3%;
   }
 }
