@@ -246,7 +246,7 @@ import '../../styles/global.css';
     text-transform: uppercase;
   }
 
-/* ALLEEN TELEFOON / TABLET IN DESKTOPMODUS (touchscreen > 850px) */
+  /* ALLEEN TELEFOON / TABLET IN DESKTOPMODUS (touchscreen > 850px) */
   @media (hover: none) and (pointer: coarse) and (min-width: 851px) {
     .contact-layout {
       min-height: 100svh;
@@ -288,54 +288,49 @@ import '../../styles/global.css';
     }
   }
 
-  /* ALLEEN TELEFOON IN VERTICALE DESKTOPMODUS */
-  @media (hover: none) and (pointer: coarse) and (min-width: 851px) and (max-aspect-ratio: 10/11) {
+  /* Standaard mobiele weergave (<= 850px) */
+  @media (max-width: 850px) {
     .contact-page {
+      min-height: 100svh;
       overflow: visible;
     }
 
     .contact-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: center;
-      align-content: start;
-      gap: 1.5rem;
-      height: auto;
       min-height: 100svh;
-      padding: 4.5rem clamp(1.5rem, 6vw, 4rem) 2.5rem;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: 2.5rem;
+      padding: clamp(1.5rem, 5vw, 3rem);
     }
 
     .contact-intro {
       position: relative;
-      inset: auto;
-      width: 100%;
-      max-width: 32rem;
-      min-height: clamp(18rem, 42vw, 24rem);
-      height: auto;
-      margin: 1.5rem auto 0;
+      margin-top: 3rem;
+      min-height: clamp(24rem, 62vw, 34rem);
     }
 
     .contact-star {
-      top: 2%;
-      right: 6%;
+      top: 6%;
+      right: 5%;
       left: auto;
-      width: clamp(4.5rem, 7.5vw, 6.5rem);
+      width: clamp(6rem, 10vw, 10rem);
     }
 
     .contact-heading {
-      top: 20%;
+      top: 26%;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
-      font-size: clamp(5rem, 12vw, 8rem);
-      line-height: 0.74;
+      font-size: clamp(5.5rem, 15vw, 9.5rem);
+      line-height: 0.76;
     }
 
     .contact-eyelet {
       top: auto;
-      bottom: 0.25rem;
-      left: 5%;
-      width: clamp(8.5rem, 22vw, 12rem);
+      bottom: 1.5rem;
+      left: 4%;
+      width: clamp(11rem, 40vw, 15rem);
     }
 
     .contact-information {
@@ -343,23 +338,72 @@ import '../../styles/global.css';
       right: auto;
       bottom: auto;
       width: 100%;
-      max-width: 38rem;
-      margin: 0 auto;
+      margin-top: 1rem;
     }
 
     .contact-row {
-      min-height: 3rem;
-      font-size: clamp(0.85rem, 1.4vw, 1rem);
+      min-height: 3.3rem;
+      font-size: clamp(0.8rem, 2vw, 1rem);
     }
 
     .contact-socials {
-      justify-content: center;
-      margin-top: 1.75rem;
-      font-size: clamp(0.85rem, 1.4vw, 1rem);
+      margin-top: 2rem;
+      font-size: clamp(0.8rem, 2vw, 1rem);
     }
   }
 
- @media (orientation: landscape) and (max-height: 600px) {
+  @media (max-width: 520px) {
+    .contact-layout {
+      padding: 1.5rem 2rem 2.5rem;
+      gap: 2.2rem;
+    }
+
+    .contact-intro {
+      margin-top: 4rem;
+      min-height: 23.5rem;
+    }
+
+    .contact-star {
+      top: 4%;
+      right: 8.5%;
+      width: 5rem;
+    }
+
+    .contact-heading {
+      top: 26%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      font-size: clamp(4.5rem, 25vw, 6.5rem);
+      line-height: 0.74;
+    }
+
+    .contact-eyelet {
+      bottom: 2.5rem;
+      left: 2.5%;
+      width: 11rem;
+    }
+
+    .contact-information {
+      margin-top: -2rem;
+    }
+
+    .contact-row {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.65rem 0;
+    }
+
+    .contact-row dd {
+      text-align: left;
+    }
+
+    .contact-socials {
+      gap: 0.35rem;
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 600px) {
     .contact-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -377,29 +421,26 @@ import '../../styles/global.css';
       margin: 0;
     }
 
-    /* Ster iets kleiner */
     .contact-star {
-      top: 3%;
-      right: 8%;
+      top: 2%;
+      right: 7%;
       left: auto;
       width: clamp(3.3rem, 9vh, 5rem);
     }
 
-    /* "Contact Me" tekst groter */
     .contact-heading {
-      top: 27%;
-      left: 47%;
+      top: 16%;
+      left: 50%;
       transform: translateX(-50%);
       font-size: clamp(4.1rem, 18.5svh, 6.4rem);
       line-height: 0.74;
       text-align: center;
     }
 
-    /* Knoop iets kleiner */
     .contact-eyelet {
       top: auto;
       bottom: 0;
-      left: 9%;
+      left: 8%;
       width: clamp(6.2rem, 17vw, 8.8rem);
     }
 
@@ -429,3 +470,74 @@ import '../../styles/global.css';
       font-size: clamp(0.68rem, 1.8vh, 0.82rem);
     }
   }
+
+  @media (min-width: 851px) and (max-aspect-ratio: 3/4) {
+    .contact-page {
+      overflow: visible;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      align-content: start;
+      gap: 1.5rem;
+      height: auto;
+      min-height: 100svh;
+      padding: 4.5rem clamp(2rem, 8vw, 6rem) 3rem;
+    }
+
+    .contact-intro {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      max-width: 34rem;
+      min-height: clamp(20rem, 44vw, 28rem);
+      height: auto;
+      margin: 1rem auto 0;
+    }
+
+    .contact-star {
+      top: 2%;
+      right: 6%;
+      left: auto;
+      width: clamp(5rem, 8.5vw, 7.5rem);
+    }
+
+    .contact-heading {
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(5.5rem, 14vw, 9rem);
+      line-height: 0.74;
+      text-align: center;
+    }
+
+    .contact-eyelet {
+      top: auto;
+      bottom: 0.25rem;
+      left: 6%;
+      width: clamp(9.5rem, 22vw, 13.5rem);
+    }
+
+    .contact-information {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: 100%;
+      max-width: 40rem;
+      margin: 0 auto;
+    }
+
+    .contact-row {
+      min-height: 3.1rem;
+      font-size: clamp(0.85rem, 1.3vw, 1rem);
+    }
+
+    .contact-socials {
+      justify-content: center;
+      margin-top: 1.75rem;
+      font-size: clamp(0.85rem, 1.3vw, 1rem);
+    }
+  }
+</style>
