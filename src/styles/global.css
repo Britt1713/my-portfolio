@@ -407,7 +407,7 @@ body:has(main:not(.home-page)) > .home-page {
   /* Donkerblauwe hover-titel op teal achtergrond een stuk kleiner */
   .menu-title {
     padding: 0.2rem;
-    font-size: clamp(0.45rem, 2.1svh, 0.65rem);
+    font-size: clamp(0.45rem, 1.1svh, 0.65rem);
     line-height: 1.05;
     overflow-wrap: anywhere;
   }
