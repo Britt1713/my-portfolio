@@ -350,7 +350,7 @@ body:has(main:not(.home-page)) > .home-page {
 /* Compacte navigatie en hero voor korte landscape viewports */
 @media (orientation: landscape) and (max-height: 520px) {
   .home-page {
-    grid-template-columns: clamp(8.5rem, 22vw, 15.5rem) minmax(0, 1fr);
+    grid-template-columns: clamp(9.5rem, 24vw, 17rem) minmax(0, 1fr);
     grid-template-rows: 100svh;
     height: 100svh;
     min-height: 100svh;
@@ -385,8 +385,8 @@ body:has(main:not(.home-page)) > .home-page {
     position: relative;
     display: grid;
     place-items: center;
-    width: min(22svh, 7.2rem);
-    height: min(22svh, 7.2rem);
+    width: min(25svh, 8.2rem);
+    height: min(25svh, 8.2rem);
     aspect-ratio: 1 / 1;
     margin: 0;
     padding: 0;
@@ -404,10 +404,17 @@ body:has(main:not(.home-page)) > .home-page {
     overflow: hidden;
   }
 
+  /* Alleen de blauwe titel extra groot */
   .menu-title {
     padding: 0.25rem;
-    font-size: clamp(0.7rem, 3.2svh, 0.9rem);
+    font-size: clamp(0.82rem, 3.8svh, 1.08rem);
     overflow-wrap: anywhere;
+    transform: scale(1.12);
+  }
+
+  .menu-item:hover .menu-title,
+  .menu-item:focus-visible .menu-title {
+    transform: scale(1.16);
   }
 
   .menu-photo,
@@ -432,7 +439,6 @@ body:has(main:not(.home-page)) > .home-page {
     height: 100svh;
   }
 
-  /* Hele blok met ster + tape + titel iets groter */
   .hero-art {
     top: 51%;
     left: 50%;
