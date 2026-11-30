@@ -471,6 +471,7 @@ import '../../styles/global.css';
     }
   }
 
+  /* Verticale desktopmodus (o.a. telefoon in desktopstand) — verticaal gecentreerd */
   @media (min-width: 851px) and (max-aspect-ratio: 3/4) {
     .contact-page {
       overflow: visible;
@@ -480,11 +481,11 @@ import '../../styles/global.css';
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       justify-items: center;
-      align-content: start;
-      gap: 1.5rem;
-      height: auto;
+      align-content: center;
+      gap: 1.25rem;
       min-height: 100svh;
-      padding: 4.5rem clamp(2rem, 8vw, 6rem) 3rem;
+      height: 100svh;
+      padding: 4rem clamp(2rem, 8vw, 6rem) 2rem;
     }
 
     .contact-intro {
@@ -492,9 +493,9 @@ import '../../styles/global.css';
       inset: auto;
       width: 100%;
       max-width: 34rem;
-      min-height: clamp(20rem, 44vw, 28rem);
+      min-height: clamp(19rem, 42vw, 26rem);
       height: auto;
-      margin: 1rem auto 0;
+      margin: 0 auto;
     }
 
     .contact-star {
@@ -505,7 +506,7 @@ import '../../styles/global.css';
     }
 
     .contact-heading {
-      top: 18%;
+      top: 21%;
       left: 50%;
       transform: translateX(-50%);
       font-size: clamp(5.5rem, 14vw, 9rem);
@@ -535,9 +536,9 @@ import '../../styles/global.css';
     }
 
     .contact-socials {
-      justify-content: center;
-      margin-top: 1.75rem;
+      
+      left: 10%;
+      margin-top: 1.5rem;
       font-size: clamp(0.85rem, 1.3vw, 1rem);
     }
   }
-</style>
