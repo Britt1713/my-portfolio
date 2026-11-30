@@ -273,7 +273,7 @@ body:has(main:not(.home-page)) > .home-page {
   }
 }
 
-/* Standaard mobiele weergave (<= 850px) */
+/* Standaard mobiele weergave (<= 850px) — ONGEWIJZIGD */
 @media (max-width: 850px) {
   .home-page {
     grid-template-columns: minmax(0, 1fr);
@@ -471,5 +471,54 @@ body:has(main:not(.home-page)) > .home-page {
 
   .designer-name {
     bottom: 3.5%;
+  }
+}
+
+/* ALLEEN TELEFOON VERTICAAL IN "DESKTOP" MODUS */
+@media (min-width: 851px) and (max-aspect-ratio: 3/4) {
+  .home-page {
+    grid-template-columns: clamp(12rem, 22vw, 20rem) minmax(0, 1fr);
+    height: 100svh;
+  }
+
+  .hero-collage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100svh;
+    background: var(--paper);
+  }
+
+  .portrait-panel {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: min(62svh, 58vw);
+    transform: translateY(-50%);
+    overflow: hidden;
+  }
+
+  .portrait-image {
+    transform: scale(0.92);
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-art {
+    top: 50%;
+    left: 50%;
+    width: min(64vw, 48svh);
+  }
+
+  .portfolio-wordmark {
+    top: 22%;
+    right: 3%;
+    font-size: clamp(0.95rem, 1.6vw, 1.4rem);
+  }
+
+  .designer-name {
+    right: 3%;
+    bottom: 22%;
+    font-size: clamp(0.95rem, 1.6vw, 1.4rem);
   }
 }
