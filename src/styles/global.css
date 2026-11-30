@@ -404,9 +404,11 @@ body:has(main:not(.home-page)) > .home-page {
     overflow: hidden;
   }
 
+  /* Donkerblauwe hover-titel op teal achtergrond een stuk kleiner */
   .menu-title {
-    padding: 0.3rem;
-    font-size: clamp(0.9rem, 4.4svh, 1.25rem);
+    padding: 0.2rem;
+    font-size: clamp(0.45rem, 2.1svh, 0.65rem);
+    line-height: 1.05;
     overflow-wrap: anywhere;
   }
 
@@ -432,7 +434,6 @@ body:has(main:not(.home-page)) > .home-page {
     height: 100svh;
   }
 
-  /* Achtergrondafbeelding iets minder ingezoomd */
   .portrait-image {
     transform: scale(1);
   }
