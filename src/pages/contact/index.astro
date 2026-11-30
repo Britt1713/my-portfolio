@@ -403,45 +403,48 @@ import '../../styles/global.css';
     }
   }
 
-  @media (orientation: landscape) and (max-height: 600px) {
+ @media (orientation: landscape) and (max-height: 600px) {
     .contact-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       align-items: center;
       gap: clamp(1rem, 3vw, 2rem);
       min-height: 100svh;
-      padding: 3.5rem clamp(1.25rem, 4vw, 3rem) 1.25rem;
+      padding: 3.25rem clamp(1.25rem, 4vw, 3rem) 1.25rem;
     }
 
     .contact-intro {
       position: relative;
       inset: auto;
       min-height: 0;
-      height: min(68svh, 18rem);
+      height: min(76svh, 21rem);
       margin: 0;
     }
 
+    /* Ster iets kleiner */
     .contact-star {
-      top: 0;
-      right: 5%;
+      top: 2%;
+      right: 7%;
       left: auto;
-      width: clamp(4.5rem, 12vh, 7rem);
+      width: clamp(3.3rem, 9vh, 5rem);
     }
 
+    /* "Contact Me" tekst groter */
     .contact-heading {
-      top: 17%;
+      top: 16%;
       left: 50%;
       transform: translateX(-50%);
-      font-size: clamp(3.2rem, 14vh, 5rem);
-      line-height: 0.76;
+      font-size: clamp(4.1rem, 18.5svh, 6.4rem);
+      line-height: 0.74;
       text-align: center;
     }
 
+    /* Knoop iets kleiner */
     .contact-eyelet {
       top: auto;
       bottom: 0;
       left: 8%;
-      width: clamp(8rem, 24vw, 12rem);
+      width: clamp(6.2rem, 17vw, 8.8rem);
     }
 
     .contact-information {
@@ -470,62 +473,3 @@ import '../../styles/global.css';
       font-size: clamp(0.68rem, 1.8vh, 0.82rem);
     }
   }
-
-  @media (min-width: 851px) and (max-aspect-ratio: 3/4) {
-    .contact-page {
-      overflow: visible;
-    }
-
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: start;
-      gap: 2rem;
-      height: auto;
-      min-height: 100svh;
-      padding: 5rem clamp(2rem, 8vw, 6rem) 3rem;
-    }
-
-    .contact-intro {
-      position: relative;
-      inset: auto;
-      min-height: 0;
-      height: min(78svh, 52rem);
-      margin: 0;
-    }
-
-    .contact-star {
-      top: 0;
-      right: 8%;
-      left: auto;
-      width: clamp(6rem, 10vw, 10rem);
-    }
-
-    .contact-heading {
-      top: 15%;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: clamp(5.5rem, 15vw, 9.5rem);
-      text-align: center;
-    }
-
-    .contact-eyelet {
-      top: auto;
-      bottom: 0;
-      left: 8%;
-      width: clamp(11rem, 20vw, 16rem);
-    }
-
-    .contact-information {
-      position: relative;
-      right: auto;
-      bottom: auto;
-      width: 100%;
-      margin: 0;
-    }
-
-    .contact-row {
-      font-size: clamp(0.85rem, 1.1vw, 1rem);
-    }
-  }
-</style>
